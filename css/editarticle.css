@@ -1,0 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(270deg, #60a5fa, #a78bfa, #60a5fa);
+  background-size: 600% 600%;
+  animation: gradientFlow 12s ease infinite;
+  min-height: 100vh;
+  color: #2c3e50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.edit-section {
+  max-width: 700px;
+  width: 100%;
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.edit-section h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #3b82f6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.6rem;
+}
+
+label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #34495e;
+  margin-top: 1.2rem;
+  display: block;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.6rem;
+  background: #f8fafc;
+  resize: vertical;
+  font-family: inherit;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 8px rgba(59,130,246,0.2);
+}
+
+.preview-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 0.6rem;
+  margin-top: 0.5rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+/* --- Custom File Upload --- */
+.file-upload {
+  margin-top: 1rem;
+  position: relative;
+}
+
+.file-upload input[type="file"] {
+  display: none;
+}
+
+.custom-file-label {
+  display: inline-block;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.custom-file-label:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(106, 17, 203, 0.3);
+}
+
+/* Buttons */
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn-update,
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.btn-update {
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(59,130,246,0.3);
+}
+
+.btn-update:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59,130,246,0.4);
+}
+
+.btn-back {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-back:hover {
+  background: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .edit-section {
+    padding: 2rem 1.5rem;
+  }
+
+  .edit-section h1 {
+    font-size: 1.6rem;
+  }
+
+  .form-buttons {
+    flex-direction: column;
+  }
+
+  .btn-update,
+  .btn-back {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* darkmode */
+body.dark-mode {
+  background: linear-gradient(270deg, #000000, #0a1228, #0e1a3b, #000000);
+  background-size: 800% 800%;
+  animation: flowingGradient 30s ease infinite;
+  color: #e0f7ff;
+  position: relative;
+  overflow-y: auto;  
+}
+
+/* Blurred particles / aura effect */
+body.dark-mode::before {
+  content: "";
+  position: fixed;
+  top: -20%;
+  left: -20%;
+  width: 140vw;
+  height: 140vh;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(0,191,255,0.12) 0%, transparent 60%),
+    radial-gradient(circle at 70% 75%, rgba(59,130,246,0.1) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(14,165,233,0.08) 0%, transparent 50%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+  animation: auraShift 40s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+/* Animations */
+@keyframes flowingGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes auraShift {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(10px, 15px); }
+}
+
+/* Card Container */
+body.dark-mode .edit-section {
+  background: #0a0a12;
+  box-shadow: 0 0 24px rgba(0, 191, 255, 0.1);
+  z-index: 2;
+}
+
+/* Heading Glow */
+body.dark-mode .edit-section h1 {
+  color: #e0f7ff;
+  text-shadow:
+    0 0 4px rgba(0, 191, 255, 0.25),
+    0 0 8px rgba(59, 130, 246, 0.18),
+    0 0 12px rgba(59, 130, 246, 0.15),
+    0 0 18px rgba(59, 130, 246, 0.12);
+}
+
+/* Label Color */
+body.dark-mode label {
+  color: #cbe7f7;
+}
+
+/* Inputs & Textarea */
+body.dark-mode input[type="text"],
+body.dark-mode textarea {
+  background-color: #0d1117;
+  border: 1px solid #3b82f6;
+  color: #e0f7ff;
+  box-shadow: 0 0 6px rgba(99, 102, 241, 0.3);
+}
+
+/* Preview Image */
+body.dark-mode .preview-img {
+  box-shadow: 0 0 12px rgba(0,191,255,0.1);
+}
+
+/* File Upload */
+body.dark-mode .custom-file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  /* Match exact button dimensions */
+  padding: 0.75rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1; /* Avoid extra height from line spacing */
+  height: 44px; /* Fixed height to match buttons */
+  border-radius: 50px;
+
+  background: linear-gradient(270deg, #0d1b2a, #1b263b, #1b263b);
+  background-size: 800% 800%;
+  animation: flowingGradient 10s ease infinite;
+
+  color: #e0f7ff;
+  border: 1px solid #3b82f6;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+
+  box-shadow:
+    0 0 6px rgba(0, 191, 255, 0.15),
+    0 0 12px rgba(0, 191, 255, 0.1),
+    0 0 20px rgba(59, 130, 246, 0.08);
+}
+body.dark-mode .custom-file-label:hover {
+  transform: scale(1.035);
+  box-shadow:
+    0 0 8px rgba(0, 191, 255, 0.25),
+    0 0 18px rgba(59, 130, 246, 0.2);
+}
+
+body.dark-mode .custom-file-label::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(0, 191, 255, 0.15), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+}
+
+body.dark-mode .custom-file-label:hover::before {
+  left: 120%;
+}
+.file-upload input[type="file"] {
+  display: none;
+}
+
+
+/* === Unified Button Style (Dark Mode) === */
+body.dark-mode .btn-update,
+body.dark-mode .btn-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid #3b82f6;
+  background: linear-gradient(270deg, #0d1b2a, #1b263b, #1b263b);
+  background-size: 800% 800%;
+  animation: flowingGradient 10s ease infinite;
+
+  color: #e0f7ff;
+  cursor: pointer;
+  text-decoration: none;
+
+  box-shadow:
+    0 0 6px rgba(0, 191, 255, 0.15),
+    0 0 12px rgba(0, 191, 255, 0.1),
+    0 0 20px rgba(59, 130, 246, 0.08);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  min-width: 160px;
+  max-width: 100%;
+}
+
+/* === Button Style Matching .custom-file-label === */
+body.dark-mode .btn-update,
+body.dark-mode .btn-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  padding: 0.75rem 1.6rem;           /* Same padding */
+  font-size: 1rem;                   /* Same text size */
+  font-weight: 600;
+  line-height: 1;                    /* Prevent extra height */
+  height: 44px;                      /* Match fixed height */
+  border-radius: 50px;              /* Same pill shape */
+
+  background: linear-gradient(270deg, #0d1b2a, #1b263b, #1b263b);
+  background-size: 800% 800%;
+  animation: flowingGradient 10s ease infinite;
+
+  color: #e0f7ff;
+  border: 1px solid #3b82f6;
+  cursor: pointer;
+  text-decoration: none;
+
+  box-shadow:
+    0 0 6px rgba(0, 191, 255, 0.15),
+    0 0 12px rgba(0, 191, 255, 0.1),
+    0 0 20px rgba(59, 130, 246, 0.08);
+
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+
+  min-width: 160px;
+}
+
+/* === Hover Effect (same as file upload) === */
+body.dark-mode .btn-update:hover,
+body.dark-mode .btn-back:hover {
+  transform: scale(1.035);
+  box-shadow:
+    0 0 8px rgba(0, 191, 255, 0.25),
+    0 0 18px rgba(59, 130, 246, 0.2);
+}
+
+/* === Sliding shine animation === */
+body.dark-mode .btn-update::before,
+body.dark-mode .btn-back::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(0, 191, 255, 0.15), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+body.dark-mode .btn-update:hover::before,
+body.dark-mode .btn-back:hover::before {
+  left: 120%;
+}
+
+
+
+.edit-container input,
+.edit-container textarea {
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+body.dark-mode .form-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 2rem;
+  position: relative;
+}
+
+body.dark-mode .btn-back {
+  margin-left: auto; /* Pushes it to the right */
+}

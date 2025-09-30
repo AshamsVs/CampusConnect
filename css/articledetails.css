@@ -1,0 +1,516 @@
+/*  ===============================
+    Global Font & Base Reset
+    =============================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  /* moving pastel‑blue gradient background */
+  background: linear-gradient(270deg, #60a5fa, #a78bfa, #60a5fa);
+  background-size: 600% 600%;
+  animation: gradientFlow 12s ease infinite;
+
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  color: #1e293b;
+}
+
+@keyframes gradientFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/*  ===============================
+    Main Card Layout
+    =============================== */
+.container {
+  max-width: 800px;
+  width: 100%;
+  background: #ffffffee;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Article Header ---- */
+.article-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+
+.author-photo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ---- Article Body ---- */
+.article-content p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.article-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin: 1rem 0;
+  transition: transform 0.3s ease;
+}
+
+.article-image:hover {
+  transform: scale(1.02);
+}
+
+/* ---- Footer: hashtags + like / comment icons ---- */
+.article-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Hashtags */
+.hashtags span {
+  background: #e0e7ff;
+  color: #4338ca;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.hashtags span:hover {
+  background: #c7d2fe;
+}
+
+/* Like / comment icons */
+.interactions {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  font-size: 1.05rem;
+}
+#heartIcon {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+/* Heart bounce animation (triggered by JS) */
+@keyframes bounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.4); }
+  60%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.fa-bounce { animation: bounce 0.8s forwards; }
+
+/*  ===============================
+    Comments Section
+    =============================== */
+.comments-section {
+  margin-top: 2rem;
+}
+.comments-section h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* container JS inserts each comment into */
+#commentsList {
+  margin-bottom: 1rem;
+}
+
+/* Individual comment card */
+.comment-item {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 0;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.comment-user-pic {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-user-name {
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+}
+
+.comment-date {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.comment-text {
+  margin-top: 0.4rem;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+/* ---- Comment Form ---- */
+.comment-form textarea {
+  width: 100%;
+  min-height: 90px;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.8rem;
+  font-size: 1rem;
+  resize: vertical;
+  font-family: "Inter", sans-serif;
+}
+
+.comment-buttons {
+  margin-top: 0.8rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.comment-form button,
+.back-home-btn {
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.comment-form button:hover,
+.back-home-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 15px rgba(100, 116, 250, 0.8);
+}
+
+/*  ===============================
+    Responsive tweaks
+    =============================== */
+@media (max-width: 600px) {
+  .container { padding: 1rem; }
+  .article-title { font-size: 1.55rem; }
+
+  /* stack buttons on mobile */
+  .comment-buttons {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .comment-form button,
+  .back-home-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* BASE DARK MODE  */
+body.dark-mode {
+  font-family: 'Inter', sans-serif;
+  background: #000000;  
+  color: #e2e8f0;
+  line-height: 1.75;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Subtle slow-moving dark electro gradient */
+body.dark-mode::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    270deg,
+    #000000 0%,
+    #001425 35%,
+    #001f3f 60%,
+    #000000 100%
+  );
+  background-size: 600% 600%;
+  animation: darkSweep 60s ease-in-out infinite;
+  opacity: 0.55;
+  will-change: background-position;
+}
+
+/* Small electro-blue particles floating gently */
+body.dark-mode::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(0,191,255,0.05) 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgba(0,191,255,0.03) 1px, transparent 2.5px);
+  background-size: 90px 90px, 140px 140px;
+  background-position: 0 0, 45px 65px;
+  animation: floatParticles 75s linear infinite;
+  opacity: 0.25;
+  filter: blur(1px);
+  will-change: background-position;
+}
+
+@keyframes darkSweep {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatParticles {
+  0%   { background-position: 0 0, 45px 65px; }
+  100% { background-position: 180px 180px, 90px 130px; }
+}
+
+
+/* ==== Card Container === */
+body.dark-mode .container {
+  max-width: 850px;
+  width: 100%;
+  background: #000000;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 0 20px rgba(59,130,246,0.1);
+  z-index: 2;
+}
+
+/* ==== Headings / Author === */
+body.dark-mode .article-title {
+  font-size: 2rem;
+  color: #e0f2fe;
+  text-shadow: 0 0 5px rgba(59, 130, 246, 0.2);
+}
+body.dark-mode .author-info {
+  color: #a5b4fc;
+}
+body.dark-mode .publish-date {
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+/* ==== Paragraph === */
+body.dark-mode .article-content p {
+  color: #dbeafe;
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+/* ==== Image Styling === */
+body.dark-mode .article-image {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #1e3a8a;
+  box-shadow: 0 0 12px rgba(59,130,246,0.15);
+  margin: 1.5rem 0;
+}
+
+/* ==== Hashtags === */
+body.dark-mode .hashtags span {
+  background: #1e293b;
+  color: #93c5fd;
+  font-weight: 500;
+  border-radius: 12px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  border: 1px solid #3b82f6;
+  box-shadow: 0 0 6px rgba(59,130,246,0.12);
+  margin: 0.3rem;
+}
+body.dark-mode .hashtags span:hover {
+  background: #3b82f6;
+  color: #fff;
+}
+
+/* ==== Interaction Icons ==== */
+body.dark-mode .interactions {
+  color: #a5b4fc;
+}
+body.dark-mode .interactions i {
+  color: #60a5fa;
+}
+
+/* ==== Comments ==== */
+body.dark-mode .comments-section h3 {
+  color: #e0f7ff;
+  font-size: 1.3rem;
+  margin-top: 2rem;
+}
+body.dark-mode .comment-user-name {
+  color: #dbeafe;
+  font-weight: 600;
+}
+body.dark-mode .comment-date {
+  color: #60a5fa;
+  font-size: 0.8rem;
+}
+body.dark-mode .comment-text {
+  color: #e2e8f0;
+}
+body.dark-mode .comment-item {
+  border-bottom: 1px solid #1e3a8a;
+  padding: 1rem 0;
+}
+
+/* ==== Textarea ==== */
+body.dark-mode .comment-form textarea {
+  background-color: #0f172a;
+  border: 1px solid #3b82f6;
+  color: #e0f7ff;
+  box-shadow: 0 0 6px rgba(59,130,246,0.2);
+  padding: 1rem;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+
+
+/* Back to Home Button */
+body.dark-mode .back-home-btn {
+  background: #0d1b2a;
+  background-image: linear-gradient(135deg, #172554, #1e3a8a);
+  color: #dbeafe;
+  font-weight: 600;
+  border: 1px solid #3b82f6;
+  border-radius: 12px; 
+  padding: 0.6rem 1.2rem; 
+  font-size: 1rem; 
+  line-height: 1.4;
+  box-shadow:
+    0 0 4px rgba(59, 130, 246, 0.12),
+    0 0 8px rgba(59, 130, 246, 0.08);
+  transition: background 0.4s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+body.dark-mode .back-home-btn:hover {
+  box-shadow:
+    0 0 6px rgba(59, 130, 246, 0.18),
+    0 0 14px rgba(59, 130, 246, 0.12);
+  transform: scale(1.035);
+}
+
+/* Post Comment Button */
+body.dark-mode .comment-form button {
+  background: linear-gradient(270deg, #0d1b2a, #1b263b);
+  background-size: 800% 800%;
+  animation: flowingGradient 12s ease infinite;
+  color: #dbeafe;
+  font-weight: 600;
+  border: 1px solid #3b82f6;
+  border-radius: 12px; /* slightly smaller radius */
+  padding: 0.6rem 1.2rem; /* smaller padding */
+  font-size: 1rem; /* smaller font */
+  line-height: 1.4;
+  box-shadow:
+    0 0 4px rgba(59, 130, 246, 0.12),
+    0 0 8px rgba(59, 130, 246, 0.08);
+  transition: background 0.4s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+body.dark-mode .comment-form button:hover {
+  box-shadow:
+    0 0 6px rgba(59, 130, 246, 0.18),
+    0 0 14px rgba(59, 130, 246, 0.12);
+  transform: scale(1.035);
+}
+
+body.dark-mode .comment-form button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(0, 191, 255, 0.15), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.dark-mode .comment-form button:hover::before {
+  left: 120%;
+}
+
+/* Flowing Gradient Animation Keyframes */
+@keyframes flowingGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.verified-badge {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background-image: url('../icons/blue-tick.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  margin-left: 2px;
+  vertical-align: middle;
+  margin-bottom: 5px;
+}
+
+.author-name .verified-badge {
+  width: 14px;
+  height: 14px;
+}
+
+
+
+

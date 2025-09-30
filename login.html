@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusConnect | Login</title>
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- Toggle Button -->
+<button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+
+<!-- Animated Background & Particles -->
+<div class="animated-bg"></div>
+<div class="particle-bg">
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+</div>
+
+<!-- Login Form Container -->
+<div class="login-container">
+  <!-- Left -->
+  <div class="login-left">
+    <h2 class="logo"><i class="fas fa-graduation-cap"></i>CampusConnect</h2>
+    <form id="loginForm" action="login.php" method="POST">
+      <div class="input-group">
+        <label for="uprn">UPRN</label>
+        <input type="text" id="uprn" name="uprn" maxlength="9" pattern="\d{9}" required placeholder="Enter 9-digit UPRN">
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" maxlength="6" required placeholder="Max 6 characters">
+      </div>
+      <div class="user-role">
+        <label><input type="radio" name="role" value="student" checked> Student</label>
+        <label><input type="radio" name="role" value="staff"> Faculty</label>
+      </div>
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+    <p id="errorMsg" class="error"></p>
+  </div>
+
+  <!-- Right -->
+  <div class="login-right">
+    <dotlottie-player
+      src="https://lottie.host/8ef67485-6a2a-48ef-9f15-6edade130760/HW70DoxiTE.lottie"
+      background="transparent"
+      speed="0.8"
+      style="width: 400px; height: 300px"
+      loop
+      autoplay>
+    </dotlottie-player>
+  </div>
+  <!-- Admin Access Button -->
+<div class="admin-access">
+  <a href="admin_login.php" class="admin-btn">
+    <i class="fas fa-user-shield"></i> Admin Login
+  </a>
+</div>
+<!-- Lottie Loader (hidden by default) -->
+
+<!-- Scripts -->
+<script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+<script src="js/login.js"></script>
+
+</div>
+</body>
+</html>

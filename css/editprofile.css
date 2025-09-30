@@ -1,0 +1,419 @@
+/* ---------- Background with Flowing Gradient ---------- */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e293b;
+  background: linear-gradient(270deg, #4f46e5, #06b6d4, #3b82f6, #8b5cf6);
+  background-size: 800% 800%;
+  animation: gradientFlow 15s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Container ---------- */
+.edit-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2.5rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  max-width: 440px;
+  width: 90%;
+}
+
+/* ---------- Title ---------- */
+.edit-container h2 {
+  margin-bottom: 1.6rem;
+  color: #4f46e5;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* ---------- Preview Profile Picture ---------- */
+.preview-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+.preview-wrapper img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #3b82f6;
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.preview-wrapper img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(14, 165, 233, 0.4);
+}
+
+/* ---------- Upload + Save Row ---------- */
+.upload-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.upload-row .upload-btn,
+.upload-row .submit-btn {
+  flex: 1 1 200px;
+  min-width: 180px;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Font Awesome Icons inside buttons */
+.upload-btn i,
+.submit-btn i {
+  font-size: 1rem;
+  color: #fff;
+  margin-right: 0.4rem;
+}
+
+
+/* ---------- Upload Button ---------- */
+.upload-btn {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  color: #fff;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.upload-btn input[type="file"] {
+  opacity: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.upload-btn:hover {
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.3);
+}
+
+/* ---------- Submit Button ---------- */
+.submit-btn {
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.5);
+}
+
+/* ---------- Cancel Button Row ---------- */
+.cancel-row {
+  text-align: center;
+}
+
+.cancel-btn {
+  background: #e2e8f0;
+  color: #334155;
+  padding: 0.65rem 1.4rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.cancel-btn:hover {
+  background: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Error Message (Optional) ---------- */
+.error {
+  color: red;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* ======= Flash Popup Styling ======= */
+.flash-popup {
+  position: fixed;
+  top: -100px; /* initially hidden */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem 1.6rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  z-index: 9999;
+  transition: all 0.6s ease;
+  animation: slideDown 0.6s ease forwards;
+}
+
+/* Success Style */
+.flash-popup.success {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  color: #fff;
+}
+
+/* Error Style */
+.flash-popup.error {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+}
+
+.flash-popup i {
+  font-size: 1.2rem;
+}
+
+/* Slide Down Animation */
+@keyframes slideDown {
+  0% {
+    top: -100px;
+    opacity: 0;
+  }
+  100% {
+    top: 30px;
+    opacity: 1;
+  }
+}
+/* dark mode */
+body.dark-mode {
+  background: linear-gradient(270deg, #000000, #0a1228, #0e1a3b, #000000);
+  background-size: 800% 800%;
+  animation: flowingGradient 30s ease infinite;
+  color: #e0f7ff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Blurred particles / aura effect */
+body.dark-mode::before {
+  content: "";
+  position: fixed;
+  top: -20%;
+  left: -20%;
+  width: 140vw;
+  height: 140vh;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(0,191,255,0.12) 0%, transparent 60%),
+    radial-gradient(circle at 70% 75%, rgba(59,130,246,0.1) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(14,165,233,0.08) 0%, transparent 50%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+  animation: auraShift 40s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+/* Aura floating animation */
+@keyframes auraShift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(10px, 15px);
+  }
+}
+
+/* Flowing gradient background animation */
+@keyframes flowingGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Edit container background + border */
+body.dark-mode .edit-container {
+  background: #0f172a;
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.85),
+    0 0 16px rgba(14, 165, 233, 0.12),
+    0 0 36px rgba(0, 191, 255, 0.06);
+  position: relative; /* above aura */
+  z-index: 1;
+}
+
+/* Title */
+body.dark-mode .edit-container h2 {
+  color: #e0f7ff;
+  text-shadow:
+    0 0 4px rgba(0, 191, 255, 0.25),
+    0 0 8px rgba(59, 130, 246, 0.18);
+}
+
+/* Profile picture ring */
+body.dark-mode .preview-wrapper img {
+  border-color: #0072ff;
+  box-shadow:
+    0 0 6px rgba(0, 191, 255, 0.2),
+    0 0 12px rgba(59, 130, 246, 0.15);
+}
+
+/* Submit button (same shimmer as before) */
+body.dark-mode .submit-btn {
+  background: linear-gradient(270deg, #05080d, #0a1220, #0a1220);
+  background-size: 800% 800%;
+  animation: flowingGradient 12s ease infinite;
+  color: #8fcfff; 
+  font-weight: 600;
+  border: 1px solid #134e8e; 
+  box-shadow:
+    0 0 4px rgba(19, 78, 142, 0.3),
+    0 0 10px rgba(19, 78, 142, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+body.dark-mode .submit-btn:hover {
+  box-shadow:
+    0 0 6px rgba(19, 78, 142, 0.5),
+    0 0 14px rgba(19, 78, 142, 0.35);
+  transform: translateY(-2px);
+}
+
+body.dark-mode .submit-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(19, 78, 142, 0.1), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+  filter: blur(3px);
+}
+
+body.dark-mode .submit-btn:hover::before {
+  left: 120%;
+}
+body.dark-mode .upload-btn i {
+  color: #8fcfff; 
+  font-size: 1rem;
+  margin-right: 0.4rem;
+  transition: color 0.3s ease;
+}
+
+body.dark-mode .upload-btn:hover i {
+  color: #b3d9ff; 
+}
+/* base style */
+body.dark-mode .upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.4rem;
+  background: linear-gradient(270deg, #05080d, #0a1220, #0a1220);
+  background-size: 800% 800%;
+  animation: flowingGradient 12s ease infinite;
+  border-radius: 30px;
+  color: #8fcfff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #134e8e;
+  box-shadow:
+    0 0 4px rgba(19, 78, 142, 0.3),
+    0 0 10px rgba(19, 78, 142, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+  z-index: 2;
+}
+
+body.dark-mode .upload-btn:hover {
+  box-shadow:
+    0 0 6px rgba(19, 78, 142, 0.5),
+    0 0 14px rgba(19, 78, 142, 0.35);
+  transform: translateY(-2px);
+}
+
+body.dark-mode .upload-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(19, 78, 142, 0.1), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+  filter: blur(3px);
+}
+
+body.dark-mode .upload-btn:hover::before {
+  left: 120%;
+}
+
+
+/* icon inside choose button */
+body.dark-mode .submit-btn i {
+  color: #8fcfff;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+body.dark-mode .submit-btn:hover i {
+  color: #b3d9ff; 
+}
+
+
+/* Cancel button - unchanged but colors adjusted */
+body.dark-mode .cancel-btn {
+  background: #1e293b;
+  color: #a0c8ff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  z-index: 2;
+}
+
+body.dark-mode .cancel-btn:hover {
+  background: #334155;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+
+

@@ -1,0 +1,107 @@
+/* ========= Table Styling ========= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ===== Table Head Styling ===== */
+thead th {
+  background: linear-gradient(to right, #6366f1, #3b82f6);
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* ===== Table Body Styling ===== */
+tbody td {
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+  vertical-align: top;
+  color: #1f2937;
+  background-color: #f9fafb;
+}
+
+tbody tr:hover {
+  background-color: #eef2ff;
+}
+
+/* ========= Delete Button ========= */
+.delete-btn {
+  color: #fff;
+  background: linear-gradient(to right, #ef4444, #dc2626);
+  padding: 6px 12px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.delete-btn:hover {
+  background: linear-gradient(to right, #b91c1c, #991b1b);
+  transform: scale(1.05);
+}
+
+/* ========= Back Button ========= */
+.btn-back {
+  display: inline-block;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  background: linear-gradient(to right, #3b82f6, #6366f1);
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+  background: linear-gradient(to right, #2563eb, #4f46e5);
+  transform: translateY(-2px);
+}
+
+/* ========= Responsive Table Scroll ========= */
+@media (max-width: 768px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+.toast {
+  width: fit-content;
+  max-width: 90%;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  animation: fadeIn 0.5s ease-in, fadeOut 1s ease-out 4s forwards;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+ background: linear-gradient(135deg, #f43f5e, #8b5cf6, #06b6d4); 
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-20px); display: none; }
+}
